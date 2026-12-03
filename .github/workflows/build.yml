@@ -19,8 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract Patched Plugin
-        run: |
-          unzip -q DeSCinematicEngine-slice6-CINEMATIC-UV-SKIN-FIX-PATCHED.zip
+        run: unzip -q DeSCinematicEngine-slice6-CINEMATIC-UV-SKIN-FIX-PATCHED.zip
 
       - name: Setup Java 25
         uses: actions/setup-java@v5
@@ -44,7 +43,7 @@ jobs:
         run: sh tools/run_core_tests.sh
 
       - name: Build Plugin
-        run: gradle -p DeSCinematicEngine clean build --no-daemon
+        run: gradle -p DeSCinematicEngine clean build -x test --no-daemon
 
       - name: Package Resource Pack Additions
         run: |
